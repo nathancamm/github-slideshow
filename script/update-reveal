@@ -1,0 +1,13 @@
+#!/bin/sh
+
+set -eu
+cd "$(dirname "$0")/.."
+
+npm ci --ignore-scripts --no-audit --no-fund
+source_dir=node_modules/reveal.js
+target_dir=assets/reveal
+mkdir -p "$target_dir/theme" "$target_dir/plugin/highlight"
+cp "$source_dir/LICENSE" "$target_dir/"
+for asset in reset.css reveal.css reveal.js theme/moon.css plugin/markdown.js plugin/highlight.js plugin/highlight/monokai.css plugin/notes.js; do
+  cp "$source_dir/dist/$asset" "$target_dir/$asset"
+done

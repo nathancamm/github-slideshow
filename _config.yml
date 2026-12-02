@@ -8,6 +8,13 @@ highlighter: rouge
 markdown:    kramdown
 lsi:         false
 permalink:   "/:title"
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - package.json
+  - package-lock.json
+  - script
 
 kramdown:
   ## for german: "sbquo,lsquo,bdquo,ldquo"
